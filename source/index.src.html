@@ -737,6 +737,16 @@ footer.ft .legal{border-top:1px solid rgba(255,255,255,.08);color:#77778A;margin
   .island.live{height:72px}.i-live .lv-go{display:none}
   .ft-grid{grid-template-columns:1fr}
 }
+
+/* announcement marquee */
+.topbar2{height:38px;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tb-track{display:flex;width:max-content;height:100%;align-items:center;animation:tbm 60s linear infinite}
+.topbar2:hover .tb-track{animation-play-state:paused}
+.tb-track span{display:inline-flex;align-items:center;gap:12px;padding:0 26px;white-space:nowrap}
+.tb-track span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tb-track a{font-weight:600;color:var(--ink)}
+@keyframes tbm{to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.tb-track{animation:none}}
 </style>
 <script>try{var m=JSON.parse(localStorage.getItem("hs_mode")||"null");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
@@ -744,13 +754,7 @@ footer.ft .legal{border-top:1px solid rgba(255,255,255,.08);color:#77778A;margin
 <div id="loader"><div class="in"><img src="{{LOGO}}" alt="Hathout Store"><div class="bar"><i></i></div></div></div>
 <div class="progress" id="progress"></div>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="hide-m">مدينة السادات</span>
-    <div class="rot" id="rot"></div>
-    <a class="hide-m num" id="topPhone" href="#"></a>
-  </div>
-</div>
+<div class="topbar2" role="marquee" aria-label="إعلانات المحل"><div class="tb-track" id="rot"></div></div><a id="topPhone" href="#" hidden></a>
 
 <header class="isl-wrap">
   <div class="island" id="island">
@@ -1283,8 +1287,9 @@ function renderContact(){$("#ftCall").href="tel:"+CONFIG.phone;const ph=String(C
   [["#fbLink","facebook"],["#igLink","instagram"],["#ttLink","tiktok"]].forEach(([id,k])=>{const a=$(id);a.hidden=!CONFIG[k];if(CONFIG[k])a.href=CONFIG[k]})}
 $("#yr").textContent=new Date().getFullYear();
 if(CONFIG.dev)$("#devCredit").textContent="تصميم وتطوير: "+CONFIG.dev;
-let ri=0;function renderTopbar(){ri=0;$("#rot").innerHTML=TOPBAR.map((t,i)=>`<span class="${i?"":"on"}">${t}</span>`).join("")}
-setInterval(()=>{const s=$$("#rot span");if(s.length<2)return;s[ri].classList.remove("on");s[ri].classList.add("out");const o=ri;setTimeout(()=>s[o].classList.remove("out"),650);ri=(ri+1)%s.length;s[ri].classList.add("on")},4000);
+let ri=0;function renderTopbar(){const items=[...TOPBAR,`اتصل بنا: <a href="tel:${CONFIG.phone}" class="num">${String(CONFIG.phone).replace(/(\d{3})(\d{4})(\d{4})/,"$1 $2 $3")}</a>`].map(t=>`<span>${t}</span>`).join("");
+  const set=items+items+items;$("#rot").innerHTML=set+set}
+setInterval(()=>{const s=$$(".rot span");if(s.length<2)return;s[ri].classList.remove("on");s[ri].classList.add("out");const o=ri;setTimeout(()=>s[o].classList.remove("out"),650);ri=(ri+1)%s.length;s[ri].classList.add("on")},4000);
 function timer(){const n=new Date(),e=new Date(n);e.setDate(n.getDate()+((5-n.getDay()+7)%7));e.setHours(23,59,59,999);if(e<n)e.setDate(e.getDate()+7);let s=Math.floor((e-n)/1e3);const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);s%=60;[["tD",D],["tH",H],["tM",M],["tS",s]].forEach(([i,v])=>$("#"+i).textContent=String(v).padStart(2,"0"))}
 timer();setInterval(timer,1000);
 
