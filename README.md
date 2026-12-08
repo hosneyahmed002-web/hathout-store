@@ -1,19 +1,25 @@
 # Hathout Store — موقع حتحوت ستور
 
-موقع متجر موبايلات وإكسسوارات — مدينة السادات.
+**الموقع:** https://hathout.store · **لوحة التحكم:** https://hathout.store/admin
 
-**الموقع:** https://hosneyahmed002-web.github.io/hathout-store/
+## الملفات
+| الملف | الوظيفة |
+|---|---|
+| `index.html` | الموقع (بيتبني من `source/index.src.html`) |
+| `admin/index.html` | لوحة التحكم: المنتجات والأسعار، الطلبات، إعدادات الموقع |
+| `store-data.js` | بيانات البداية + بيانات الاتصال بـ Supabase (مشتركة بين الموقع واللوحة) |
+| `supabase/setup.sql` | إعداد قاعدة البيانات (يتشغّل مرة واحدة في SQL Editor) |
 
-## المحتوى
-- `index.html` — الموقع كامل في ملف واحد (الخطوط واللوجو مدمجين جواه)، وده اللي بيتنشر.
-- `source/index.src.html` — الكود المصدري.
-- `source/build.py` — بيدمج الخطوط واللوجو ويطلع `index.html`.
+## إزاي بيشتغل
+- المنتجات والإعدادات متخزنة في Supabase. الموقع بيقراها، ولوحة التحكم بتعدّلها (بعد تسجيل الدخول).
+- الطلبات اللي بتتبعت من الموقع بتتسجل في جدول `orders` وبتظهر في اللوحة، وكمان بتروح على واتساب المحل.
+- الحماية: أي حد يقدر يقرا المنتجات ويبعت طلب، لكن التعديل بس لإيميلات جدول `admins`.
+- لو `supabase` في `store-data.js` فاضي، كل حاجة بتشتغل في «وضع العرض» على المتصفح بس.
 
-## التعديل
-1. عدّل `source/index.src.html` (الإعدادات في `CONFIG` أول السكريبت: رقم الواتساب، الفروع، المواعيد).
-2. من فولدر `source`:
-   ```bash
-   npm i @fontsource/ibm-plex-sans-arabic@5
-   python3 build.py
-   ```
-3. اعمل commit و push — GitHub Pages بيحدّث الموقع لوحده.
+## تعديل كود الموقع
+```bash
+cd source
+npm i @fontsource/ibm-plex-sans-arabic@5
+python3 build.py              # بيطلع ../index.html
+node make_setup.js EMAIL      # بيطلع ../supabase/setup.sql
+```
