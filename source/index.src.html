@@ -747,6 +747,22 @@ footer.ft .legal{border-top:1px solid rgba(255,255,255,.08);color:#77778A;margin
 .tb-track a{font-weight:600;color:var(--ink)}
 @keyframes tbm{to{transform:translateX(50%)}}
 @media (prefers-reduced-motion:reduce){.tb-track{animation:none}}
+
+/* island refinements */
+.i-mark{width:auto;height:auto;background:none;box-shadow:none;padding:0 6px 0 2px}
+.i-mark img{height:38px;filter:drop-shadow(0 0 10px rgba(10,102,255,.45))}
+.i-logo b{max-width:190px;font-size:13px;letter-spacing:2.6px}
+.i-logo b span{font-weight:400;color:#8E8EA0;margin-inline-start:2px}
+.island .icon-btn .count{top:1px;left:1px;min-width:17px;height:17px;padding:0 4px;font-size:10.5px;background:#fff;color:var(--accent);box-shadow:none}
+.island .i-cart svg{transform:translateY(1px)}
+.island #searchBtn,.island #modeBtn,.island .tools{transition:width .45s var(--ease),opacity .3s,padding .45s,border-color .3s,margin .45s}
+.island.compact #searchBtn,.island.compact #modeBtn{width:0;opacity:0;pointer-events:none;overflow:hidden}
+.island.compact .tools{border-color:transparent;padding-inline-start:0}
+.island.compact .i-cart{margin-inline-start:6px}
+.island.compact{padding:0 6px 0 10px}
+.island.compact .i-mark img{height:34px}
+@media (max-width:600px){.i-logo b{font-size:12px;letter-spacing:2px;max-width:150px}.i-mark img{height:32px}}
+@media (max-width:380px){.i-logo b span{display:none}}
 </style>
 <script>try{var m=JSON.parse(localStorage.getItem("hs_mode")||"null");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
@@ -758,15 +774,13 @@ footer.ft .legal{border-top:1px solid rgba(255,255,255,.08);color:#77778A;margin
 
 <header class="isl-wrap">
   <div class="island" id="island">
-    <a href="#top" class="i-logo" aria-label="Hathout Store"><span class="i-mark"><img src="{{ICON_W}}" alt=""></span><b>HATHOUT</b></a>
+    <a href="#top" class="i-logo" aria-label="Hathout Store"><span class="i-mark"><img src="{{ICON_W}}" alt=""></span><b>HATHOUT <span>STORE</span></b></a>
     <nav class="links" id="ilinks">
       <span class="hl-pill" id="hlPill"></span>
       <a href="#shop" data-go="phones">الهواتف</a>
       <a href="#shop" data-go="acc">الإكسسوارات</a>
       <a href="#deals">العروض</a>
-      <a href="#compare">قارن</a>
       <a href="#install">التقسيط</a>
-      <a href="#trade">الاستبدال</a>
       <a href="#branches">الفروع</a>
     </nav>
     <div class="tools">
