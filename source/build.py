@@ -6,7 +6,7 @@ for sub,rng in R.items():
   for w in (300,400,500,600,700):
     b=base64.b64encode(open(f'{F}{sub}-{w}-normal.woff2','rb').read()).decode()
     css+=f"@font-face{{font-family:Plex;font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b}) format('woff2');unicode-range:{rng}}}\n"
-h=open('index.src.html',encoding='utf8').read().replace('{{FONTS}}',css).replace('{{ICON}}','data:image/webp;base64,'+base64.b64encode(open('assets/icon_black.webp','rb').read()).decode()).replace('{{LOGO}}','data:image/webp;base64,'+base64.b64encode(open('assets/logo_black_s.webp','rb').read()).decode())
+h=open('index.src.html',encoding='utf8').read().replace('{{FONTS}}',css).replace('{{ICON}}','data:image/webp;base64,'+base64.b64encode(open('assets/icon_black.webp','rb').read()).decode()).replace('{{LOGO}}','data:image/webp;base64,'+base64.b64encode(open('assets/logo_black_s.webp','rb').read()).decode()).replace('{{ICON_W}}','data:image/webp;base64,'+base64.b64encode(open('assets/icon_white.webp','rb').read()).decode()).replace('{{LOGO_W}}','data:image/webp;base64,'+base64.b64encode(open('assets/logo_white_s.webp','rb').read()).decode()).replace('{{FAVICON}}','data:image/png;base64,'+base64.b64encode(open('assets/favicon64.png','rb').read()).decode())
 open('../index.html','w',encoding='utf8').write(h); print(len(h)//1024,'KB')
 
 # ---- admin/render.js: product illustrations shared with the dashboard ----
