@@ -480,10 +480,10 @@ html[data-theme=dark] #modeBtn .moon{display:none}
 /* ================= v4: 3D story ================= */
 .story{position:relative;padding-top:56px!important}
 .story-pin{position:relative;min-height:min(92vh,820px);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.story-word{transition:transform 1.4s var(--ease);position:absolute;top:50%;left:0;white-space:nowrap;font-size:clamp(120px,21vw,330px);font-weight:700;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line2);transform:translate(var(--wx,5%),-50%);direction:ltr;pointer-events:none;user-select:none;will-change:transform}
+.story-word{transition:transform 1s var(--ease);position:absolute;top:50%;left:0;white-space:nowrap;font-size:clamp(120px,21vw,330px);font-weight:700;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line2);transform:translate(var(--wx,5%),-50%);direction:ltr;pointer-events:none;user-select:none;will-change:transform}
 .story-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;position:relative;width:min(1240px,92vw);z-index:1}
 .story-texts{position:relative;min-height:330px}
-.st{position:absolute;inset:0;opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s;pointer-events:none}
+.st{position:absolute;inset:0;opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .5s var(--ease),transform .5s var(--ease),filter .5s;pointer-events:none}
 .st.on{opacity:1;transform:none;filter:none;pointer-events:auto}
 .st h2{font-size:clamp(38px,5.2vw,72px);font-weight:700;line-height:1.08;letter-spacing:-.5px;margin:12px 0 16px;text-wrap:balance}
 .st p{font-size:clamp(17px,1.6vw,21px);color:var(--muted);max-width:450px}
@@ -495,13 +495,13 @@ html[data-theme=dark] #modeBtn .moon{display:none}
 .story-steps button b{display:block;height:3px;border-radius:2px;background:var(--line2);overflow:hidden;position:relative}
 .story-steps button b:after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:right;transform:scaleX(0)}
 .story-steps button.done b:after{transform:scaleX(1)}
-.story-steps button.on b:after{animation:stfill 4.2s linear forwards}
+.story-steps button.on b:after{animation:stfill 2.6s linear forwards}
 @keyframes stfill{to{transform:scaleX(1)}}
 .story:hover .story-steps button.on b:after{animation-play-state:running}
 .story-stage{position:relative;height:min(80vh,660px);display:grid;place-items:center;perspective:1800px}
 .story-stage:before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%);transform:scale(var(--glow,1));transition:transform .4s}
 .story-stage:after{content:"";position:absolute;bottom:4%;width:46%;height:22px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(16px);transform:scaleX(var(--shw,1))}
-.phone3d{position:relative;height:min(64vh,540px);width:auto;aspect-ratio:100/210;transform-style:preserve-3d;transform:rotateY(var(--rot,0deg)) rotateX(var(--tilt,0deg)) rotateZ(var(--rz,0deg)) scale(var(--sc,1));transition:transform 1.4s cubic-bezier(.65,0,.35,1);will-change:transform}
+.phone3d{position:relative;height:min(64vh,540px);width:auto;aspect-ratio:100/210;transform-style:preserve-3d;transform:rotateY(var(--rot,0deg)) rotateX(var(--tilt,0deg)) rotateZ(var(--rz,0deg)) scale(var(--sc,1));transition:transform .9s cubic-bezier(.65,0,.35,1);will-change:transform}
 .phone3d .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .phone3d .f svg{width:100%;height:100%;display:block}
 .phone3d .fr{transform:translateZ(5px)}
@@ -1306,7 +1306,7 @@ function setStage(i,fromLoop){
   $$("#storySteps button").forEach((b,j)=>{b.classList.remove("on");b.classList.toggle("done",j<i);if(j===i){void b.offsetWidth;b.classList.add("on")}});
   sPlay();
 }
-function sPlay(){clearTimeout(sTimer);if(sVisible&&!matchMedia("(prefers-reduced-motion:reduce)").matches)sTimer=setTimeout(()=>setStage((sIdx+1)%STORY.length,true),4200)}
+function sPlay(){clearTimeout(sTimer);if(sVisible&&!matchMedia("(prefers-reduced-motion:reduce)").matches)sTimer=setTimeout(()=>setStage((sIdx+1)%STORY.length,true),2600)}
 new IntersectionObserver(es=>es.forEach(e=>{sVisible=e.isIntersecting;if(sVisible)setStage(sIdx);else clearTimeout(sTimer)}),{threshold:.35}).observe($("#story"));
 $("#storySteps").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)setStage(+b.dataset.step)});
 
