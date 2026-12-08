@@ -773,6 +773,38 @@ footer.ft .legal{border-top:1px solid rgba(255,255,255,.08);color:#77778A;margin
 .island.compact .i-mark img{height:34px}
 @media (max-width:600px){.i-logo b{font-size:12px;letter-spacing:2px;max-width:150px}.i-mark img{height:32px}}
 @media (max-width:380px){.i-logo b span{display:none}}
+
+/* ================= phone polish ================= */
+.more-wrap{display:none;justify-content:center;margin-top:22px}
+@media (max-width:600px){
+  section{padding-top:64px}
+  .head{margin-bottom:20px}.head p{font-size:15px}
+  .grid.clip .card:nth-child(n+7){display:none}
+  .more-wrap{display:flex}.more-wrap .btn{width:100%}
+  .oos-label{font-size:11.5px;padding:6px}
+  .why{grid-template-columns:1fr 1fr!important}
+  .why div{padding:18px 16px;border:0!important;border-top:1px solid var(--line)!important}
+  .why div:nth-child(odd){border-inline-end:1px solid var(--line)!important}
+  .why div:nth-child(-n+2){border-top:0!important}
+  .why svg{width:24px;height:24px;margin-bottom:10px}.why b{font-size:15px}.why span{font-size:13px}
+  .map{height:160px}
+  .branch .body{padding:18px}.branch .btns{gap:6px}.branch .btns .btn{padding:0 10px;font-size:13.5px}
+  .cmp-col select{direction:ltr;text-align:center;text-align-last:center;font-size:12px;height:40px;padding:0 20px 0 6px;background-position:left 6px center}
+  .cmp-col{padding:16px 6px}
+  .wa-fab{width:52px;height:52px;bottom:calc(14px + env(safe-area-inset-bottom));right:14px}
+  .wa-fab svg{width:26px;height:26px}
+  .slide .cta .btn{flex:1 1 100%}
+  .deals{padding:24px 16px}
+  .trade{padding:30px 20px}.form-card{padding:22px 18px}
+  .faq-wrap>div:first-child .btn{width:100%}
+  footer.ft{padding-top:48px;margin-top:72px}
+  .ft-cta{margin-bottom:40px}.ft-cta h2{font-size:22px}.ft-cta-btns{width:100%}.ft-cta-btns .btn{flex:1}
+  .ft-grid{grid-template-columns:1fr 1fr!important;gap:28px 16px}
+  .ft-grid>div:last-child{grid-column:1/-1}
+  .ft-logo{height:76px}
+  .ft-word{margin:40px 0 6px}
+  footer.ft .legal{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:70px}
+}
 </style>
 <script>try{var m=JSON.parse(localStorage.getItem("hs_mode")||"null");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
@@ -860,6 +892,7 @@ footer.ft .legal{border-top:1px solid rgba(255,255,255,.08);color:#77778A;margin
       <select class="sort" id="sort"><option value="def">الأكثر طلبًا</option><option value="low">السعر: من الأقل للأعلى</option><option value="high">السعر: من الأعلى للأقل</option><option value="off">أعلى خصم</option></select>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="btn btn-line" id="moreBtn" hidden>عرض كل المنتجات</button></div>
   </div>
 </section>
 
@@ -1199,6 +1232,7 @@ function card(p){
       <div class="price"><b>${money(p.price)}</b>${o?`<s class="num">${fmt(p.old)}</s>`:""}</div>
     </div></article>`;
 }
+let showAll=false;
 function renderGrid(){
   const q=$("#q").value.trim().toLowerCase();
   let l=products.filter(p=>(cur==="all"||p.cat===cur||(cur==="acc"&&p.cat!=="phones"))&&(!q||`${p.name} ${p.brand}`.toLowerCase().includes(q)));
@@ -1208,6 +1242,8 @@ function renderGrid(){
   $("#grid").innerHTML=l.length?l.map((p,i)=>card(p).replace('<article ',`<article style="--i:${Math.min(i,11)}" `)).join(""):`<div class="empty"><b style="color:var(--ink);display:block;font-size:18px;margin-bottom:6px">لا توجد نتائج لـ «${q}»</b>قد يكون المنتج متوفرًا في الفرع. <a href="#" class="link" data-wa="مرحبًا، هل يتوفر لديكم: ${q}؟">اسألنا عبر واتساب</a></div>`;
   $("#countTxt").textContent=`${l.length} منتج`;
   $("#tabs").innerHTML=TABS.map(([id,n])=>`<button class="${cur===id?'on':''}" data-tab="${id}">${n}</button>`).join("");
+  const g=$("#grid"),n=g.querySelectorAll(".card").length;g.classList.toggle("clip",!showAll&&n>6);
+  $("#moreBtn").hidden=showAll||n<=6;$("#moreBtn").textContent=`عرض كل المنتجات (${n})`;
 }
 function renderRail(){$("#rail").innerHTML=products.filter(p=>off(p)&&p.stock).sort((a,b)=>off(b)-off(a)).map((p,i)=>card(p).replace('<article ',`<article style="--i:${i}" `)).join("")}
 
@@ -1344,6 +1380,7 @@ $("#mnav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mnav").cla
 $("#menuBtn").onclick=()=>{const o=$("#mnav").classList.toggle("show");$("#menuBtn").classList.toggle("menu-open",o);$("#menuBtn").setAttribute("aria-expanded",o);$$("#mnav a").forEach((a,i)=>a.style.transitionDelay=o?i*35+"ms":"0ms")};
 $("#searchBtn").onclick=()=>{$("#shop").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#q").focus({preventScroll:true}),500)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeModals()}});
+$("#moreBtn").onclick=()=>{showAll=true;renderGrid()};
 $("#q").addEventListener("input",renderGrid);$("#sort").addEventListener("change",renderGrid);
 let tt;function toast(m){const t=$("#toast");t.innerHTML=ICON.check+m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
 
