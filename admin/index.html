@@ -179,6 +179,11 @@ main{padding:28px clamp(16px,3vw,40px) 100px;max-width:1180px;width:100%}
 .imgbox{display:flex;gap:14px;align-items:center}
 .imgbox .pv{width:110px;height:110px;border-radius:16px;background:var(--soft);display:grid;place-items:center;overflow:hidden;border:1px dashed var(--line2);flex:none;color:var(--muted);font-size:12px;text-align:center}
 .imgbox .pv img{width:100%;height:100%;object-fit:contain}
+.fitpick{display:flex;flex-wrap:wrap;gap:8px}
+.fp input{position:absolute;opacity:0}
+.fp span{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;cursor:pointer;transition:.2s;direction:ltr}
+.fp input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.fp input:focus-visible+span{box-shadow:0 0 0 3px var(--accent-soft)}
 .color-in{width:46px;height:38px;border:1px solid var(--line2);border-radius:10px;padding:3px;background:#fff;flex:none}
 details.adv summary{cursor:pointer;color:var(--muted);font-size:13.5px;margin-top:8px}
 .preview-list{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;max-height:180px;overflow:auto}
@@ -207,7 +212,7 @@ details.adv summary{cursor:pointer;color:var(--muted);font-size:13.5px;margin-to
   .side{display:none}
   main{padding:18px 14px 110px}
   .top h1{font-size:22px}
-  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted);padding:6px 0;position:relative}
   .tabbar button.on{color:var(--accent)}
   .tabbar .badge{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;font-size:10.5px;padding:0 5px}
@@ -317,6 +322,31 @@ body{background:#F3F4F7}
   .hero-card{padding:24px 20px}.hero-card .wm{display:none}.bars{height:150px;gap:6px}
 }
 
+/* ===== analytics ===== */
+.sbars{height:200px}
+.sbars .bar i{max-width:34px}
+.sbars.many{gap:3px}.sbars.many .bar span{font-size:10px}.sbars.many .bar em{font-size:10px}
+.hbars{display:grid;gap:12px}
+.hb{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;font-size:14px}
+.hb .lab{display:flex;align-items:center;gap:8px;font-weight:500}
+.hb .lab i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;flex:none}
+.hb .tr{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.hb .tr b{display:block;height:100%;border-radius:5px;width:0;transition:width 1s var(--ease)}
+.hb .val{text-align:left;font-weight:600;font-size:13.5px}.hb .val small{color:var(--muted);font-weight:400;margin-inline-start:4px}
+.funnel{display:grid;gap:10px}
+.fn{position:relative;border-radius:14px;padding:14px 16px;background:var(--soft);overflow:hidden}
+.fn:before{content:"";position:absolute;inset:0;width:var(--w,0);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,#fff),color-mix(in srgb,var(--accent) 8%,#fff));transition:width 1.1s var(--ease);right:0;left:auto}
+.fn>*{position:relative}
+.fn{display:flex;justify-content:space-between;align-items:center}
+.fn b{font-size:20px}.fn span{font-weight:500}.fn small{color:var(--muted);margin-inline-start:6px;font-size:12.5px}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:90px}
+.hours i{display:block;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--accent) 70%,#fff);min-height:3px;height:0;transition:height .9s var(--ease)}
+.hours-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;direction:ltr}
+.copyrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.copyrow code{flex:1;direction:ltr;text-align:left;background:var(--soft);border-radius:10px;padding:9px 12px;font-size:13px;overflow-wrap:anywhere}
+.copyrow span{width:90px;font-size:13.5px;font-weight:500;flex:none}
+@media (max-width:760px){.hb{grid-template-columns:92px 1fr 64px;font-size:13px}.copyrow span{width:70px}}
+
 /* ===== phone layout ===== */
 .mbar{display:none}
 @media (max-width:760px){
@@ -374,6 +404,7 @@ body{background:#F3F4F7}
     <button class="nav on" data-view="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
     <button class="nav" data-view="products"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>المنتجات والأسعار</button>
     <button class="nav" data-view="orders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>الطلبات<span class="badge" data-newcount hidden>0</span></button>
+    <button class="nav" data-view="stats"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>الإحصائيات</button>
     <button class="nav" data-view="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الموقع</button>
     <div class="spacer"></div>
     <a class="nav" href="../" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 14 20 4M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>فتح الموقع</a>
@@ -396,7 +427,7 @@ body{background:#F3F4F7}
         <img class="wm" src="logo-white.webp" alt="">
         <span class="date" id="today"></span>
         <h1 id="hello">أهلًا بك</h1>
-        <p>ده ملخص محلك النهارده.</p>
+        <p id="heroSub">ده ملخص محلك النهارده.</p>
         <div class="hero-acts">
           <button class="btn btn-accent" data-act="new-product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>منتج جديد</button>
           <button class="btn btn-glass" data-act="bulk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>تعديل الأسعار</button>
@@ -435,6 +466,27 @@ body{background:#F3F4F7}
       <div class="olist" id="olist"></div>
     </section>
 
+    <!-- STATS -->
+    <section data-v="stats" hidden>
+      <div class="top"><div><h1>الإحصائيات</h1><p>مين زار الموقع، جه منين، وشاف إيه.</p></div>
+        <div class="acts"><div class="chips" id="srange" style="margin:0"></div></div></div>
+      <div class="stats" id="sKpis"></div>
+      <div class="card" style="margin-bottom:16px"><div class="chart-head"><div><h2 id="sChartT">الزيارات</h2><p class="hint" style="margin:0" id="sChartS"></p></div></div><div class="bars sbars" id="sBars"></div></div>
+      <div class="cols">
+        <div class="card"><h2>من فين جالك الزوار؟</h2><p class="hint">المصدر اللي فتحوا منه الموقع.</p><div class="hbars" id="sSrc"></div></div>
+        <div class="card"><h2>رحلة الزبون</h2><p class="hint">من أول ما يدخل لحد ما يطلب.</p><div class="funnel" id="sFunnel"></div></div>
+      </div>
+      <div class="cols">
+        <div class="card"><h2>أكتر المنتجات اتشافت</h2><div id="sTop"></div></div>
+        <div class="card"><h2>الأجهزة</h2><div class="hbars" id="sDev"></div><h2 style="margin-top:20px">أوقات الذروة</h2><p class="hint">الزيارات حسب الساعة — وقت مناسب للعروض والبوستات.</p><div class="hours" id="sHours"></div></div>
+      </div>
+      <div class="cols">
+        <div class="card"><h2>الناس بتدور على إيه؟</h2><p class="hint">كلمات البحث في الموقع — لو حاجة مش عندك، دي فرصة.</p><div id="sSearch"></div></div>
+        <div class="card"><h2>اعرف مين جاي من فين</h2><p class="hint">ابعت اللينكات دي بدل اللينك العادي، وهتعرف كل زائر جه من أنهي مكان بالظبط.</p><div id="sLinks"></div>
+          <label class="f" style="display:flex;align-items:center;gap:10px;margin:18px 0 0"><span class="sw"><input type="checkbox" id="noTrack"><span></span></span><span style="margin:0;font-size:14px">ماتحسبش زياراتي أنا من الجهاز ده</span></label></div>
+      </div>
+    </section>
+
     <!-- SETTINGS -->
     <section data-v="settings" hidden>
       <div class="top"><div><h1>إعدادات الموقع</h1><p>كل قسم ليه زرار حفظ، والتغيير بيظهر على الموقع على طول.</p></div></div>
@@ -446,6 +498,7 @@ body{background:#F3F4F7}
     <button class="on" data-view="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
     <button data-view="products"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>المنتجات</button>
     <button data-view="orders"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>الطلبات<span class="badge" data-newcount hidden>0</span></button>
+    <button data-view="stats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>الإحصائيات</button>
     <button data-view="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>الإعدادات</button>
   </nav>
 </div>
@@ -496,7 +549,7 @@ const catName=id=>(CATS.find(c=>c.id===id)||{}).name||id;
 const KIND_OF={phones:"phone",audio:"buds",power:"charger",protect:"case",watch:"watch"};
 const STATUS={new:"جديد",confirmed:"مؤكد",delivered:"تم التسليم",cancelled:"ملغي"};
 const KIND={order:"طلب شراء",trade:"استبدال / بيع",installment:"تقسيط"};
-const COLS=["id","sort","cat","brand","kind","style","color","name","price","old","tag","stock","colors","storage","specs","image"];
+const COLS=["id","sort","cat","brand","kind","style","color","name","price","old","tag","stock","colors","storage","specs","image","fits"];
 const clean=p=>Object.fromEntries(COLS.filter(k=>k in p).map(k=>[k,p[k]]));
 const newId=()=>"p"+Math.random().toString(36).slice(2,10);
 
@@ -519,7 +572,8 @@ const API=sb?{
   async setStatus(id,status){const {error}=await sb.from("orders").update({status}).eq("id",id);if(error)throw error},
   async removeOrder(id){const {error}=await sb.from("orders").delete().eq("id",id);if(error)throw error},
   async upload(file){const {blob}=await shrink(file);const path=`p/${Date.now()}-${Math.random().toString(36).slice(2,7)}.webp`;const {error}=await sb.storage.from("products").upload(path,blob,{contentType:"image/webp"});if(error)throw error;return sb.storage.from("products").getPublicUrl(path).data.publicUrl},
-  async changePassword(pw){const {error}=await sb.auth.updateUser({password:pw});if(error)throw error}
+  async changePassword(pw){const {error}=await sb.auth.updateUser({password:pw});if(error)throw error},
+  async events(since){const {data,error}=await sb.from("events").select("created_at,type,sid,vid,data").gte("created_at",since).order("created_at",{ascending:false}).limit(20000);if(error)throw error;return data}
 }:{
   async session(){return sessionStorage.getItem("hs_demo")?{user:{email:sessionStorage.getItem("hs_demo")}}:null},
   async signIn(email){sessionStorage.setItem("hs_demo",email)},
@@ -535,7 +589,8 @@ const API=sb?{
   async setStatus(id,st){const L=LS.get("hs_db_orders",[]),o=L.find(x=>x.id==id);if(o)o.status=st;LS.set("hs_db_orders",L)},
   async removeOrder(id){LS.set("hs_db_orders",LS.get("hs_db_orders",[]).filter(x=>x.id!=id))},
   async upload(file){return (await shrink(file,700)).dataUrl},
-  async changePassword(){}
+  async changePassword(){},
+  async events(since){return LS.get("hs_db_events",[]).filter(e=>e.created_at>=since)}
 };
 
 /* ======================= state & helpers ======================= */
@@ -567,14 +622,15 @@ $("#logout").onclick=$("#logout2").onclick=async()=>{if(!confirm("تسجيل ا�
 
 async function loadAll(){
   try{[P,S,O]=await Promise.all([API.products(),API.settings(),API.orders()])}catch(e){fail(e)}
+  await loadEvents();
   renderAll();
 }
-function renderAll(){renderHome();renderProducts();renderOrders();renderSettings();badge()}
+function renderAll(){renderHome();renderProducts();renderOrders();renderStats();renderSettings();badge()}
 
 /* ======================= navigation ======================= */
-function show(v){if(!["home","products","orders","settings"].includes(v))v="home";view=v;
+function show(v){if(!["home","products","orders","stats","settings"].includes(v))v="home";view=v;
   $$("[data-v]").forEach(s=>s.hidden=s.dataset.v!==v);$$("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
-  history.replaceState(null,"","#"+v);scrollTo(0,0);if(v==="orders")refreshOrders(true)}
+  history.replaceState(null,"","#"+v);scrollTo(0,0);if(v==="orders")refreshOrders(true);if(v==="stats")loadEvents().then(renderStats)}
 document.addEventListener("click",e=>{
   const v=e.target.closest("[data-view],[data-go]");if(v){show(v.dataset.view||v.dataset.go);return}
   const a=e.target.closest("[data-act]");if(a){if(a.dataset.act==="new-product")openEditor(null);if(a.dataset.act==="bulk")openBulk();return}
@@ -587,6 +643,7 @@ function countTo(el,to){const from=+(el.dataset.cv||0);el.dataset.cv=to;const t0
 function renderHome(){
   const h=new Date().getHours();$("#hello").textContent=(h<12?"صباح الخير":"مساء الخير")+" 👋";
   $("#today").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+  {const t0=new Date();t0.setHours(0,0,0,0);const tv=new Set(E.filter(e=>new Date(e.created_at)>=t0).map(e=>e.vid)).size;$("#heroSub").innerHTML=tv?`زارك النهارده <b>${fmt(tv)}</b> زائر — <a href="#stats" data-go="stats" style="color:#8FB6FF">شوف التفاصيل ←</a>`:"ده ملخص محلك النهارده."}
   const today=new Date().toDateString(),todays=O.filter(o=>new Date(o.created_at).toDateString()===today),oos=P.filter(p=>!p.stock);
   countTo($("#stNew"),O.filter(o=>o.status==="new").length);countTo($("#stToday"),todays.length);countTo($("#stProducts"),P.length);countTo($("#stOos"),oos.length);
   const val=todays.filter(o=>o.status!=="cancelled").reduce((s,o)=>s+(o.total||0),0);
@@ -618,7 +675,7 @@ function renderProducts(){
   $("#plist").innerHTML=`<div class="prow head"><span></span><span>المنتج</span><span>السعر</span><span class="c-old">قبل الخصم</span><span>متاح</span><span></span></div>`+
     (L.length?L.map(p=>`<div class="prow" data-id="${esc(p.id)}">
       <div class="th">${thumb(p)}</div>
-      <div class="pname"><b>${esc(p.name)}</b><span>${esc(p.brand||"")}${p.brand?" · ":""}${esc(catName(p.cat))}${p.stock?"":` · <span class="oos">نفد</span>`}</span></div>
+      <div class="pname"><b>${esc(p.name)}</b><span>${esc(p.brand||"")}${p.brand?" · ":""}${esc(catName(p.cat))}${p.fits?` · لـ ${esc(p.fits.join("، "))}`:""}${p.stock?"":` · <span class="oos">نفد</span>`}</span></div>
       <label class="c-price price-in"><span class="lbl-m">السعر</span><input class="in sm num" type="number" inputmode="numeric" min="0" data-f="price" value="${p.price}"><i>ج.م</i></label>
       <label class="c-old price-in"><input class="in sm num" type="number" inputmode="numeric" min="0" data-f="old" value="${p.old||""}" placeholder="—"><i>ج.م</i></label>
       <label class="c-stock"><span class="lbl-m">متاح</span><span class="sw"><input type="checkbox" data-f="stock" ${p.stock?"checked":""} aria-label="متاح"><span></span></span></label>
@@ -659,6 +716,12 @@ function openEditor(id){
     </div>
     <label class="f" style="display:flex;align-items:center;gap:10px"><span class="sw"><input type="checkbox" name="stock" ${p.stock?"checked":""}><span></span></span><span style="margin:0">متاح للبيع</span></label>
 
+    <div data-protect ${p.cat==="protect"?"":"hidden"}>
+      <div class="sec">بيركب على أنهي موبايلات؟ <small style="color:var(--muted);font-weight:400">(سيبها فاضية لو بيناسب كل الموبايلات)</small></div>
+      <div class="fitpick" id="fitPick">${[...new Set([...P.filter(x=>x.cat==="phones").map(x=>x.name),...P.flatMap(x=>x.fits||[]),...(p.fits||[])])].map(n=>`<label class="fp"><input type="checkbox" value="${esc(n)}" ${(p.fits||[]).includes(n)?"checked":""}><span>${esc(n)}</span></label>`).join("")}</div>
+      <div class="rep-row" style="margin-top:8px"><input class="in sm" id="fitNew" placeholder="موديل مش في القايمة؟ اكتبه هنا (مثال: iPhone 15)" dir="auto"><button type="button" class="btn btn-line btn-sm" id="fitAdd">إضافة</button></div>
+    </div>
+
     <div class="sec">صورة المنتج</div>
     <div class="imgbox"><div class="pv" id="pv">${editing.image?`<img src="${esc(editing.image)}" alt="">`:"لا توجد صورة<br>(هيظهر رسم توضيحي)"}</div>
       <div><label class="btn btn-line btn-sm" style="cursor:pointer"><input type="file" accept="image/*" id="imgIn" hidden>رفع صورة</label>
@@ -698,11 +761,12 @@ $("#pmBody").addEventListener("click",e=>{
   if(e.target.closest("[data-rm]"))e.target.closest(".rep-row").remove();
   if(e.target.id==="addColor")$("#colorsBox").insertAdjacentHTML("beforeend",rowColor());
   if(e.target.id==="addStor")$("#storBox").insertAdjacentHTML("beforeend",rowStorage());
+  if(e.target.id==="fitAdd"){const v=$("#fitNew").value.trim();if(v){$("#fitPick").insertAdjacentHTML("beforeend",`<label class="fp"><input type="checkbox" value="${esc(v)}" checked><span>${esc(v)}</span></label>`);$("#fitNew").value=""}}
   if(e.target.id==="imgRm"){editing.image="";$("#pv").innerHTML="لا توجد صورة";e.target.hidden=true}
   updatePreview();
 });
 $("#pmBody").addEventListener("change",async e=>{
-  if(e.target.name==="cat"){$("[data-phone]").hidden=e.target.value!=="phones";const k=$("#pmBody [name=kind]");if(editing.isNew&&k)k.value=KIND_OF[e.target.value]||"phone";updatePreview()}
+  if(e.target.name==="cat"){$("[data-phone]").hidden=e.target.value!=="phones";$("[data-protect]").hidden=e.target.value!=="protect";const k=$("#pmBody [name=kind]");if(editing.isNew&&k)k.value=KIND_OF[e.target.value]||"phone";updatePreview()}
   if(e.target.id==="imgIn"&&e.target.files[0]){const file=e.target.files[0];$("#pv").innerHTML='<span class="spin"></span>';
     try{editing.image=await API.upload(file);$("#pv").innerHTML=`<img src="${esc(editing.image)}" alt="">`;$("#imgRm").hidden=false;updatePreview();toast("الصورة اترفعت")}catch(err){fail(err);$("#pv").textContent="فشل الرفع"}}
 });
@@ -717,7 +781,8 @@ $("#pform").addEventListener("submit",async e=>{e.preventDefault();
   const specs=isPhone?Object.fromEntries($$("[data-spec]").map(i=>[i.dataset.spec,i.value.trim()]).filter(x=>x[1])):null;
   const p={...editing.p,name,price,old:Math.round(+g("old").value||0),cat:g("cat").value,brand:g("brand").value.trim(),tag:g("tag").value.trim(),sort:Math.round(+g("sort").value||0),
     stock:g("stock").checked,kind:g("kind").value,style:g("style").value,image:editing.image||null,
-    colors:colors.length?colors:null,storage:storage&&storage.length?storage:null,specs:specs&&Object.keys(specs).length?specs:null};
+    colors:colors.length?colors:null,storage:storage&&storage.length?storage:null,specs:specs&&Object.keys(specs).length?specs:null,
+    fits:g("cat").value==="protect"?($$("#fitPick input:checked").map(i=>i.value).length?$$("#fitPick input:checked").map(i=>i.value):null):null};
   await busy($("#pmSave"),async()=>{try{await API.upsert([p]);const i=P.findIndex(x=>x.id===p.id);if(i<0)P.push(p);else P[i]=p;P.sort((a,b)=>(a.sort||0)-(b.sort||0));
     $("#pm").classList.remove("show");renderProducts();renderHome();toast(editing.isNew?"المنتج اتضاف للموقع ✓":"التعديلات اتحفظت ✓")}catch(err){fail(err)}});
 });
@@ -844,6 +909,62 @@ $("#settingsBox").addEventListener("submit",async e=>{e.preventDefault();const f
   if(key==="contact"&&value.whatsapp){value.whatsapp=value.whatsapp.replace(/\D/g,"");if(value.whatsapp.startsWith("0"))value.whatsapp="2"+value.whatsapp}
   await busy(btn,async()=>{try{await API.saveSetting(key,value);S[key]=value;renderSettings();toast("اتحفظ — والموقع اتحدّث ✓")}catch(err){fail(err)}});
 });
+
+/* ======================= analytics ======================= */
+let E=[],srange=7;
+const SRC={facebook:["فيسبوك","#1877F2","f"],whatsapp:["واتساب","#25D366","✆"],wa:["واتساب","#25D366","✆"],instagram:["إنستجرام","#E1306C","◎"],ig:["إنستجرام","#E1306C","◎"],fb:["فيسبوك","#1877F2","f"],tiktok:["تيك توك","#111","♪"],google:["جوجل","#EA4335","G"],direct:["مباشر","#6E6E78","↗"],other:["مواقع تانية","#9A9AA5","…"]};
+const DEV={mobile:["موبايل","#0A66FF","📱"],desktop:["كمبيوتر","#5B3FD4","💻"],tablet:["تابلت","#11845B","▭"]};
+async function loadEvents(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-30);try{E=await API.events(d.toISOString())}catch(e){E=[];console.warn(e)}}
+function hbars(el,rows,meta){const tot=rows.reduce((s,r)=>s+r[1],0)||1;
+  el.innerHTML=rows.length?rows.map(([k,v])=>{const m=meta[k]||[k,"#9A9AA5",(k[0]||"?").toUpperCase()];return `<div class="hb"><span class="lab"><i style="background:${m[1]}">${m[2]}</i>${esc(m[0])}</span><span class="tr"><b data-w="${Math.round(v/tot*100)}" style="background:${m[1]}"></b></span><span class="val num">${fmt(v)}<small>${Math.round(v/tot*100)}%</small></span></div>`}).join(""):`<div class="empty" style="padding:16px">لسه مفيش بيانات.</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll(".tr b").forEach(b=>b.style.width=b.dataset.w+"%")))}
+function renderStats(){
+  $("#srange").innerHTML=[[1,"النهارده"],[7,"7 أيام"],[30,"30 يوم"]].map(([d,n])=>`<button class="chip ${srange===d?"on":""}" data-sr="${d}">${n}</button>`).join("");
+  const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-(srange-1));
+  const ev=E.filter(e=>new Date(e.created_at)>=start),visits=ev.filter(e=>e.type==="visit");
+  const ses=new Set(ev.map(e=>e.sid)),vis=new Set(ev.map(e=>e.vid));
+  const views=ev.filter(e=>e.type==="view"),carts=ev.filter(e=>e.type==="cart");
+  const ords=O.filter(o=>new Date(o.created_at)>=start&&o.kind==="order"&&o.status!=="cancelled");
+  const conv=ses.size?(ords.length/ses.size*100):0;
+  const kp=[["#0A66FF","👥","الزوار",vis.size,`${fmt(ses.size)} زيارة`],["#5B3FD4","👁","مشاهدات المنتجات",views.length,`${ses.size?(views.length/ses.size).toFixed(1):0} لكل زيارة`],["#B25E09","🛒","إضافات للسلة",carts.length,`من ${fmt(new Set(carts.map(e=>e.sid)).size)} زائر`],["#11845B","✓","معدل الطلب",conv,`${fmt(ords.length)} طلب`]];
+  $("#sKpis").innerHTML=kp.map(([c,ic,l,v,sub],i)=>`<div class="stat" style="--c:${c}"><div class="si">${ic}</div><span>${l}</span><b class="num" data-k="${i}">${i===3?v.toFixed(1)+"%":fmt(v)}</b><small>${sub}</small></div>`).join("");
+  // visits chart
+  let buckets,labels;
+  if(srange===1){buckets=[...Array(24)].map((_,h)=>visits.filter(e=>new Date(e.created_at).getHours()===h).length);labels=[...Array(24)].map((_,h)=>h%3?"":String(h))}
+  else{const days=[...Array(srange)].map((_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d});buckets=days.map(d=>visits.filter(e=>new Date(e.created_at).toDateString()===d.toDateString()).length);
+    labels=days.map((d,i)=>srange===7?(i===srange-1?"النهارده":d.toLocaleDateString("ar-EG",{weekday:"short"})):(i%5===0||i===srange-1?d.getDate()+"/"+(d.getMonth()+1):""))}
+  const mx=Math.max(1,...buckets);$("#sChartT").textContent=srange===1?"الزيارات حسب الساعة":"الزيارات يوم بيوم";
+  $("#sChartS").textContent=`${fmt(visits.length)} زيارة في الفترة دي`;
+  $("#sBars").classList.toggle("many",buckets.length>10);$("#sBars").style.gridTemplateColumns=`repeat(${buckets.length},1fr)`;
+  $("#sBars").innerHTML=buckets.map((v,i)=>`<div class="bar ${i===buckets.length-1&&srange!==1?"today":""}"><em class="num">${buckets.length>10&&!v?"":v||""}</em><i data-h="${Math.round(v/mx*100)}"></i><span>${labels[i]}</span></div>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$("#sBars i").forEach((b,i)=>{b.style.transitionDelay=Math.min(i*30,600)+"ms";b.style.height=b.dataset.h+"%"})));
+  const count=(arr,f)=>Object.entries(arr.reduce((m,e)=>{const k=f(e);if(k)m[k]=(m[k]||0)+1;return m},{})).sort((a,b)=>b[1]-a[1]);
+  hbars($("#sSrc"),count(visits,e=>e.data?.src||"direct"),SRC);
+  hbars($("#sDev"),count(visits,e=>e.data?.dev),DEV);
+  // funnel
+  const sv=new Set(views.map(e=>e.sid)).size,sc=new Set(carts.map(e=>e.sid)).size,sk=new Set(ev.filter(e=>e.type==="checkout").map(e=>e.sid)).size,base=Math.max(ses.size,1);
+  $("#sFunnel").innerHTML=[["دخلوا الموقع",ses.size],["فتحوا منتج",sv],["ضافوا للسلة",sc],["بعتوا طلب",Math.max(sk,ords.length)]].map(([l,v])=>`<div class="fn" style="--w:0"><span>${l}</span><div><b class="num">${fmt(v)}</b><small>${Math.round(v/base*100)}%</small></div></div>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const vals=[ses.size,sv,sc,Math.max(sk,ords.length)];$$("#sFunnel .fn").forEach((f,i)=>f.style.setProperty("--w",Math.round(vals[i]/base*100)+"%"))}));
+  // top viewed
+  const tv=count(views,e=>e.data?.id).slice(0,6),cc=count(carts,e=>e.data?.id);
+  $("#sTop").innerHTML=tv.length?tv.map(([id,v],i)=>{const p=P.find(x=>x.id===id)||{name:(views.find(e=>e.data?.id===id)?.data?.name)||id};const c=(cc.find(x=>x[0]===id)||[0,0])[1];
+    return `<div class="mini"><span class="rank num">${i+1}</span><div class="th" style="width:40px;height:40px">${p.id?thumb(p):""}</div><div class="t"><b>${esc(p.name)}</b><span>${fmt(v)} مشاهدة · ${fmt(c)} إضافة للسلة</span></div></div>`}).join(""):`<div class="empty" style="padding:20px">لسه محدش فتح منتجات في الفترة دي.</div>`;
+  // hours
+  const hrs=[...Array(24)].map((_,h)=>visits.filter(e=>new Date(e.created_at).getHours()===h).length),hm=Math.max(1,...hrs);
+  $("#sHours").innerHTML=hrs.map((v,h)=>`<i title="${h}:00 — ${v}" data-h="${Math.round(v/hm*100)}"></i>`).join("")+``;
+  $("#sHours").insertAdjacentHTML("afterend",$("#sHoursL")?"":`<div class="hours-l" id="sHoursL"><span>12ص</span><span>6ص</span><span>12ظ</span><span>6م</span><span>11م</span></div>`);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$("#sHours i").forEach(b=>b.style.height=b.dataset.h+"%")));
+  // searches
+  const sq=count(ev.filter(e=>e.type==="search"),e=>(e.data?.q||"").trim().toLowerCase()).slice(0,8);
+  $("#sSearch").innerHTML=sq.length?sq.map(([q,v])=>{const has=P.some(p=>`${p.name} ${p.brand}`.toLowerCase().includes(q));return `<div class="mini"><div class="t"><b>«${esc(q)}»</b><span>${fmt(v)} مرة${has?"":" · <span style='color:var(--warn)'>مش لاقيينه في المنتجات</span>"}</span></div></div>`}).join(""):`<div class="empty" style="padding:20px">لسه مفيش عمليات بحث.</div>`;
+  // tracking links
+  const base0=location.origin.startsWith("http")?location.origin:"https://hathout.store";
+  $("#sLinks").innerHTML=[["واتساب","wa"],["فيسبوك","fb"],["إنستجرام","ig"],["تيك توك","tiktok"]].map(([n,k])=>`<div class="copyrow"><span>${n}</span><code>${base0}/?src=${k}</code><button class="btn btn-line btn-sm" data-copy="${base0}/?src=${k}">نسخ</button></div>`).join("");
+  $("#noTrack").checked=!!LS.get("hs_notrack",false);
+}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-sr]");if(r){srange=+r.dataset.sr;renderStats()}
+  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>toast("اللينك اتنسخ ✓"),()=>toast("انسخه يدوي",true))}});
+document.addEventListener("change",e=>{if(e.target.id==="noTrack"){LS.set("hs_notrack",e.target.checked);toast(e.target.checked?"زياراتك من الجهاز ده مش هتتحسب":"زياراتك هتتحسب تاني")}});
 
 boot().catch(fail);
 }

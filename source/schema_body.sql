@@ -17,6 +17,7 @@ create table if not exists public.products(
   storage jsonb,
   specs jsonb,
   image text,
+  fits jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -92,6 +93,27 @@ drop policy if exists "admin update orders" on public.orders;
 create policy "admin update orders" on public.orders for update to authenticated using (public.is_admin()) with check (public.is_admin());
 drop policy if exists "admin delete orders" on public.orders;
 create policy "admin delete orders" on public.orders for delete to authenticated using (public.is_admin());
+
+
+-- ---------- visit analytics (no personal data) ----------
+create table if not exists public.events(
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  type text not null check (type in ('visit','view','cart','search','wa','checkout','fit')),
+  sid text not null check (char_length(sid) <= 40),
+  vid text not null check (char_length(vid) <= 40),
+  data jsonb not null default '{}'::jsonb check (pg_column_size(data) < 2000)
+);
+create index if not exists events_created_idx on public.events (created_at desc);
+alter table public.events enable row level security;
+grant insert on public.events to anon, authenticated;
+grant select, delete on public.events to authenticated;
+drop policy if exists "log events" on public.events;
+create policy "log events" on public.events for insert to anon, authenticated with check (true);
+drop policy if exists "admin read events" on public.events;
+create policy "admin read events" on public.events for select to authenticated using (public.is_admin());
+drop policy if exists "admin delete events" on public.events;
+create policy "admin delete events" on public.events for delete to authenticated using (public.is_admin());
 
 -- ---------- product images (storage) ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

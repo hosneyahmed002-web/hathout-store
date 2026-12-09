@@ -18,6 +18,7 @@ create table if not exists public.products(
   storage jsonb,
   specs jsonb,
   image text,
+  fits jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -94,6 +95,27 @@ create policy "admin update orders" on public.orders for update to authenticated
 drop policy if exists "admin delete orders" on public.orders;
 create policy "admin delete orders" on public.orders for delete to authenticated using (public.is_admin());
 
+
+-- ---------- visit analytics (no personal data) ----------
+create table if not exists public.events(
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  type text not null check (type in ('visit','view','cart','search','wa','checkout','fit')),
+  sid text not null check (char_length(sid) <= 40),
+  vid text not null check (char_length(vid) <= 40),
+  data jsonb not null default '{}'::jsonb check (pg_column_size(data) < 2000)
+);
+create index if not exists events_created_idx on public.events (created_at desc);
+alter table public.events enable row level security;
+grant insert on public.events to anon, authenticated;
+grant select, delete on public.events to authenticated;
+drop policy if exists "log events" on public.events;
+create policy "log events" on public.events for insert to anon, authenticated with check (true);
+drop policy if exists "admin read events" on public.events;
+create policy "admin read events" on public.events for select to authenticated using (public.is_admin());
+drop policy if exists "admin delete events" on public.events;
+create policy "admin delete events" on public.events for delete to authenticated using (public.is_admin());
+
 -- ---------- product images (storage) ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('products', 'products', true, 5242880, array['image/jpeg','image/png','image/webp'])
@@ -107,22 +129,27 @@ drop policy if exists "admin delete images" on storage.objects;
 create policy "admin delete images" on storage.objects for delete to authenticated using (bucket_id = 'products' and public.is_admin());
 
 -- ---------- starting data (only added if missing) ----------
-insert into public.products (id,sort,cat,brand,kind,style,color,name,price,old,tag,stock,colors,storage,specs,image) values
-($t$p1$t$,1,$t$phones$t$,$t$Apple$t$,$t$phone$t$,$t$pro17$t$,null,$t$iPhone 17 Pro Max$t$,82000,86500,$t$الأكثر طلبًا$t$,true,$j$[["Cosmic Orange","#D9773A"],["Deep Blue","#2F3D5C"],["Silver","#DCDDDF"]]$j$::jsonb,$j$[["256GB",0],["512GB",12000],["1TB",24000]]$j$::jsonb,$j${"screen":"6.9 بوصة ProMotion 120Hz","chip":"Apple A19 Pro","cam":"3 كاميرات 48MP","ram":"12GB","bat":"حتى 37 ساعة فيديو","sto":"من 256GB"}$j$::jsonb,null),
-($t$p2$t$,2,$t$phones$t$,$t$Samsung$t$,$t$phone$t$,$t$ultra$t$,null,$t$Galaxy S25 Ultra$t$,64000,69000,$t$$t$,true,$j$[["Titanium Silverblue","#9AA7B8"],["Titanium Black","#2B2D31"],["Titanium Gray","#8D8A86"],["Titanium Whitesilver","#E3E3E0"]]$j$::jsonb,$j$[["256GB",0],["512GB",6000]]$j$::jsonb,$j${"screen":"6.9 بوصة AMOLED 120Hz","chip":"Snapdragon 8 Elite","cam":"200MP رئيسية","ram":"12GB","bat":"5000 mAh","sto":"من 256GB"}$j$::jsonb,null),
-($t$p3$t$,3,$t$phones$t$,$t$Apple$t$,$t$phone$t$,$t$duo$t$,null,$t$iPhone 17$t$,52000,0,$t$جديد$t$,true,$j$[["Lavender","#CFC6E8"],["Sage","#BCC9B2"],["Mist Blue","#B9CCE0"],["Black","#2A2A2E"],["White","#F0F0F0"]]$j$::jsonb,$j$[["256GB",0],["512GB",11000]]$j$::jsonb,$j${"screen":"6.3 بوصة ProMotion 120Hz","chip":"Apple A19","cam":"كاميرتان 48MP","ram":"8GB","bat":"حتى 30 ساعة فيديو","sto":"من 256GB"}$j$::jsonb,null),
-($t$p4$t$,4,$t$phones$t$,$t$Samsung$t$,$t$phone$t$,$t$pill$t$,null,$t$Galaxy A56 5G$t$,20500,22000,$t$$t$,true,$j$[["Graphite","#3A3B3F"],["Light Gray","#D7D8DA"],["Olive","#8E9572"],["Pink","#E7C8CE"]]$j$::jsonb,$j$[["256GB",0]]$j$::jsonb,$j${"screen":"6.7 بوصة AMOLED 120Hz","chip":"Exynos 1580","cam":"50MP رئيسية","ram":"8GB","bat":"5000 mAh","sto":"256GB"}$j$::jsonb,null),
-($t$p5$t$,5,$t$phones$t$,$t$Xiaomi$t$,$t$phone$t$,$t$square$t$,null,$t$Redmi Note 14 Pro$t$,15999,17200,$t$$t$,true,$j$[["Midnight Black","#232326"],["Ocean Blue","#3A6E9E"],["Lavender Purple","#B7A6D6"]]$j$::jsonb,$j$[["256GB",0],["512GB",2500]]$j$::jsonb,$j${"screen":"6.67 بوصة AMOLED 120Hz","chip":"Dimensity 7300 Ultra","cam":"200MP رئيسية","ram":"8GB","bat":"5110 mAh","sto":"من 256GB"}$j$::jsonb,null),
-($t$p6$t$,6,$t$phones$t$,$t$OPPO$t$,$t$phone$t$,$t$square$t$,null,$t$Reno 13 5G$t$,24500,0,$t$$t$,true,$j$[["Plume White","#ECEBE8"],["Luminous Blue","#8FB2D6"]]$j$::jsonb,$j$[["256GB",0]]$j$::jsonb,$j${"screen":"6.59 بوصة AMOLED 120Hz","chip":"Dimensity 8350","cam":"50MP رئيسية","ram":"12GB","bat":"5600 mAh","sto":"256GB"}$j$::jsonb,null),
-($t$p7$t$,7,$t$phones$t$,$t$realme$t$,$t$phone$t$,$t$round$t$,null,$t$realme 14 Pro$t$,18900,0,$t$$t$,false,$j$[["Pearl White","#EEEDEA"],["Suede Grey","#7C7F84"]]$j$::jsonb,$j$[["256GB",0]]$j$::jsonb,$j${"screen":"6.77 بوصة OLED 120Hz","chip":"Dimensity 7300 Energy","cam":"50MP رئيسية","ram":"8GB","bat":"6000 mAh","sto":"256GB"}$j$::jsonb,null),
-($t$a1$t$,8,$t$audio$t$,$t$Hathout Select$t$,$t$buds$t$,$t$square$t$,null,$t$سماعة لاسلكية بعزل ضوضاء$t$,1250,1600,$t$$t$,true,null,null,null,null),
-($t$a2$t$,9,$t$audio$t$,$t$Hathout Select$t$,$t$head$t$,$t$square$t$,null,$t$سماعة رأس لاسلكية$t$,1850,0,$t$$t$,true,$j$[["Black","#232326"],["Sand","#D8CBB7"],["Navy","#2E3C58"]]$j$::jsonb,null,null,null),
-($t$c1$t$,10,$t$power$t$,$t$Anker$t$,$t$charger$t$,$t$square$t$,null,$t$شاحن سريع USB-C ‏25W$t$,650,0,$t$$t$,true,null,null,null,null),
-($t$c2$t$,11,$t$power$t$,$t$Anker$t$,$t$bank$t$,$t$square$t$,null,$t$باور بانك 20000mAh$t$,1150,1400,$t$$t$,true,$j$[["Black","#232326"],["White","#ECECEE"]]$j$::jsonb,null,null,null),
-($t$c3$t$,12,$t$power$t$,$t$Hathout Select$t$,$t$cable$t$,$t$square$t$,null,$t$كابل USB-C مضفّر ‏1 متر$t$,280,0,$t$$t$,true,$j$[["Graphite","#3A3A40"],["White","#E9E9EC"]]$j$::jsonb,null,null,null),
-($t$s1$t$,13,$t$protect$t$,$t$Hathout Select$t$,$t$case$t$,$t$square$t$,null,$t$جراب سيليكون لـ iPhone 17 Pro Max$t$,350,450,$t$$t$,true,$j$[["Navy","#2F3A4F"],["Stone","#B9B3A9"],["Black","#232326"],["Clay","#B76E57"]]$j$::jsonb,null,null,null),
-($t$s2$t$,14,$t$protect$t$,$t$Hathout Select$t$,$t$glass$t$,$t$square$t$,null,$t$واقي شاشة زجاجي 9H$t$,150,0,$t$تركيب مجاني$t$,true,null,null,null,null),
-($t$w1$t$,15,$t$watch$t$,$t$Hathout Select$t$,$t$watch$t$,$t$square$t$,null,$t$ساعة ذكية بمكالمات بلوتوث$t$,2300,2800,$t$$t$,true,$j$[["Midnight","#2B2B30"],["Starlight","#E5DED2"],["Blue","#3B4F72"]]$j$::jsonb,null,null,null)
+insert into public.products (id,sort,cat,brand,kind,style,color,name,price,old,tag,stock,colors,storage,specs,image,fits) values
+($t$p1$t$,1,$t$phones$t$,$t$Apple$t$,$t$phone$t$,$t$pro17$t$,null,$t$iPhone 17 Pro Max$t$,82000,86500,$t$الأكثر طلبًا$t$,true,$j$[["Cosmic Orange","#D9773A"],["Deep Blue","#2F3D5C"],["Silver","#DCDDDF"]]$j$::jsonb,$j$[["256GB",0],["512GB",12000],["1TB",24000]]$j$::jsonb,$j${"screen":"6.9 بوصة ProMotion 120Hz","chip":"Apple A19 Pro","cam":"3 كاميرات 48MP","ram":"12GB","bat":"حتى 37 ساعة فيديو","sto":"من 256GB"}$j$::jsonb,null,null),
+($t$p2$t$,2,$t$phones$t$,$t$Samsung$t$,$t$phone$t$,$t$ultra$t$,null,$t$Galaxy S25 Ultra$t$,64000,69000,$t$$t$,true,$j$[["Titanium Silverblue","#9AA7B8"],["Titanium Black","#2B2D31"],["Titanium Gray","#8D8A86"],["Titanium Whitesilver","#E3E3E0"]]$j$::jsonb,$j$[["256GB",0],["512GB",6000]]$j$::jsonb,$j${"screen":"6.9 بوصة AMOLED 120Hz","chip":"Snapdragon 8 Elite","cam":"200MP رئيسية","ram":"12GB","bat":"5000 mAh","sto":"من 256GB"}$j$::jsonb,null,null),
+($t$p3$t$,3,$t$phones$t$,$t$Apple$t$,$t$phone$t$,$t$duo$t$,null,$t$iPhone 17$t$,52000,0,$t$جديد$t$,true,$j$[["Lavender","#CFC6E8"],["Sage","#BCC9B2"],["Mist Blue","#B9CCE0"],["Black","#2A2A2E"],["White","#F0F0F0"]]$j$::jsonb,$j$[["256GB",0],["512GB",11000]]$j$::jsonb,$j${"screen":"6.3 بوصة ProMotion 120Hz","chip":"Apple A19","cam":"كاميرتان 48MP","ram":"8GB","bat":"حتى 30 ساعة فيديو","sto":"من 256GB"}$j$::jsonb,null,null),
+($t$p4$t$,4,$t$phones$t$,$t$Samsung$t$,$t$phone$t$,$t$pill$t$,null,$t$Galaxy A56 5G$t$,20500,22000,$t$$t$,true,$j$[["Graphite","#3A3B3F"],["Light Gray","#D7D8DA"],["Olive","#8E9572"],["Pink","#E7C8CE"]]$j$::jsonb,$j$[["256GB",0]]$j$::jsonb,$j${"screen":"6.7 بوصة AMOLED 120Hz","chip":"Exynos 1580","cam":"50MP رئيسية","ram":"8GB","bat":"5000 mAh","sto":"256GB"}$j$::jsonb,null,null),
+($t$p5$t$,5,$t$phones$t$,$t$Xiaomi$t$,$t$phone$t$,$t$square$t$,null,$t$Redmi Note 14 Pro$t$,15999,17200,$t$$t$,true,$j$[["Midnight Black","#232326"],["Ocean Blue","#3A6E9E"],["Lavender Purple","#B7A6D6"]]$j$::jsonb,$j$[["256GB",0],["512GB",2500]]$j$::jsonb,$j${"screen":"6.67 بوصة AMOLED 120Hz","chip":"Dimensity 7300 Ultra","cam":"200MP رئيسية","ram":"8GB","bat":"5110 mAh","sto":"من 256GB"}$j$::jsonb,null,null),
+($t$p6$t$,6,$t$phones$t$,$t$OPPO$t$,$t$phone$t$,$t$square$t$,null,$t$Reno 13 5G$t$,24500,0,$t$$t$,true,$j$[["Plume White","#ECEBE8"],["Luminous Blue","#8FB2D6"]]$j$::jsonb,$j$[["256GB",0]]$j$::jsonb,$j${"screen":"6.59 بوصة AMOLED 120Hz","chip":"Dimensity 8350","cam":"50MP رئيسية","ram":"12GB","bat":"5600 mAh","sto":"256GB"}$j$::jsonb,null,null),
+($t$p7$t$,7,$t$phones$t$,$t$realme$t$,$t$phone$t$,$t$round$t$,null,$t$realme 14 Pro$t$,18900,0,$t$$t$,false,$j$[["Pearl White","#EEEDEA"],["Suede Grey","#7C7F84"]]$j$::jsonb,$j$[["256GB",0]]$j$::jsonb,$j${"screen":"6.77 بوصة OLED 120Hz","chip":"Dimensity 7300 Energy","cam":"50MP رئيسية","ram":"8GB","bat":"6000 mAh","sto":"256GB"}$j$::jsonb,null,null),
+($t$a1$t$,8,$t$audio$t$,$t$Hathout Select$t$,$t$buds$t$,$t$square$t$,null,$t$سماعة لاسلكية بعزل ضوضاء$t$,1250,1600,$t$$t$,true,null,null,null,null,null),
+($t$a2$t$,9,$t$audio$t$,$t$Hathout Select$t$,$t$head$t$,$t$square$t$,null,$t$سماعة رأس لاسلكية$t$,1850,0,$t$$t$,true,$j$[["Black","#232326"],["Sand","#D8CBB7"],["Navy","#2E3C58"]]$j$::jsonb,null,null,null,null),
+($t$c1$t$,10,$t$power$t$,$t$Anker$t$,$t$charger$t$,$t$square$t$,null,$t$شاحن سريع USB-C ‏25W$t$,650,0,$t$$t$,true,null,null,null,null,null),
+($t$c2$t$,11,$t$power$t$,$t$Anker$t$,$t$bank$t$,$t$square$t$,null,$t$باور بانك 20000mAh$t$,1150,1400,$t$$t$,true,$j$[["Black","#232326"],["White","#ECECEE"]]$j$::jsonb,null,null,null,null),
+($t$c3$t$,12,$t$power$t$,$t$Hathout Select$t$,$t$cable$t$,$t$square$t$,null,$t$كابل USB-C مضفّر ‏1 متر$t$,280,0,$t$$t$,true,$j$[["Graphite","#3A3A40"],["White","#E9E9EC"]]$j$::jsonb,null,null,null,null),
+($t$s1$t$,13,$t$protect$t$,$t$Hathout Select$t$,$t$case$t$,$t$square$t$,null,$t$جراب سيليكون لـ iPhone 17 Pro Max$t$,350,450,$t$$t$,true,$j$[["Navy","#2F3A4F"],["Stone","#B9B3A9"],["Black","#232326"],["Clay","#B76E57"]]$j$::jsonb,null,null,null,$j$["iPhone 17 Pro Max"]$j$::jsonb),
+($t$s2$t$,14,$t$protect$t$,$t$Hathout Select$t$,$t$glass$t$,$t$square$t$,null,$t$واقي شاشة زجاجي 9H$t$,150,0,$t$تركيب مجاني$t$,true,null,null,null,null,null),
+($t$s3$t$,16,$t$protect$t$,$t$Hathout Select$t$,$t$case$t$,$t$square$t$,$t$#CFE0F2$t$,$t$جراب شفاف MagSafe لـ iPhone 17$t$,450,0,$t$$t$,true,null,null,null,null,$j$["iPhone 17"]$j$::jsonb),
+($t$s4$t$,17,$t$protect$t$,$t$Hathout Select$t$,$t$case$t$,$t$square$t$,null,$t$جراب ضد الصدمات لـ Galaxy S25 Ultra$t$,550,650,$t$$t$,true,$j$[["Black","#2B2D31"],["Blue","#2F3D5C"]]$j$::jsonb,null,null,null,$j$["Galaxy S25 Ultra"]$j$::jsonb),
+($t$s5$t$,18,$t$protect$t$,$t$Hathout Select$t$,$t$glass$t$,$t$square$t$,$t$#5B6B86$t$,$t$اسكرينة خصوصية لـ iPhone 17 Pro Max$t$,250,0,$t$$t$,true,null,null,null,null,$j$["iPhone 17 Pro Max"]$j$::jsonb),
+($t$s6$t$,19,$t$protect$t$,$t$Hathout Select$t$,$t$case$t$,$t$square$t$,null,$t$جراب جلد لـ Redmi Note 14 Pro$t$,300,0,$t$$t$,true,$j$[["Brown","#7A4E32"],["Black","#232326"]]$j$::jsonb,null,null,null,$j$["Redmi Note 14 Pro"]$j$::jsonb),
+($t$s7$t$,20,$t$protect$t$,$t$Hathout Select$t$,$t$glass$t$,$t$square$t$,$t$#22E6FF$t$,$t$اسكرينة 9H لـ Galaxy S25 Ultra$t$,200,0,$t$$t$,true,null,null,null,null,$j$["Galaxy S25 Ultra"]$j$::jsonb),
+($t$w1$t$,15,$t$watch$t$,$t$Hathout Select$t$,$t$watch$t$,$t$square$t$,null,$t$ساعة ذكية بمكالمات بلوتوث$t$,2300,2800,$t$$t$,true,$j$[["Midnight","#2B2B30"],["Starlight","#E5DED2"],["Blue","#3B4F72"]]$j$::jsonb,null,null,null,null)
 on conflict (id) do nothing;
 
 insert into public.settings (key, value) values

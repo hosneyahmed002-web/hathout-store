@@ -78,8 +78,13 @@ window.HS = {
     { id: "c1", sort: 10, cat: "power",   brand: "Anker",          kind: "charger", name: "شاحن سريع USB-C ‏25W", price: 650, old: 0, tag: "", stock: true },
     { id: "c2", sort: 11, cat: "power",   brand: "Anker",          kind: "bank",    name: "باور بانك 20000mAh", price: 1150, old: 1400, tag: "", stock: true, colors: [["Black","#232326"],["White","#ECECEE"]] },
     { id: "c3", sort: 12, cat: "power",   brand: "Hathout Select", kind: "cable",   name: "كابل USB-C مضفّر ‏1 متر", price: 280, old: 0, tag: "", stock: true, colors: [["Graphite","#3A3A40"],["White","#E9E9EC"]] },
-    { id: "s1", sort: 13, cat: "protect", brand: "Hathout Select", kind: "case",    name: "جراب سيليكون لـ iPhone 17 Pro Max", price: 350, old: 450, tag: "", stock: true, colors: [["Navy","#2F3A4F"],["Stone","#B9B3A9"],["Black","#232326"],["Clay","#B76E57"]] },
+    { id: "s1", sort: 13, cat: "protect", brand: "Hathout Select", kind: "case",    name: "جراب سيليكون لـ iPhone 17 Pro Max", price: 350, old: 450, tag: "", stock: true, colors: [["Navy","#2F3A4F"],["Stone","#B9B3A9"],["Black","#232326"],["Clay","#B76E57"]], fits: ["iPhone 17 Pro Max"] },
     { id: "s2", sort: 14, cat: "protect", brand: "Hathout Select", kind: "glass",   name: "واقي شاشة زجاجي 9H", price: 150, old: 0, tag: "تركيب مجاني", stock: true },
+    { id: "s3", sort: 16, cat: "protect", brand: "Hathout Select", kind: "case",    name: "جراب شفاف MagSafe لـ iPhone 17", price: 450, old: 0, tag: "", stock: true, color: "#CFE0F2", fits: ["iPhone 17"] },
+    { id: "s4", sort: 17, cat: "protect", brand: "Hathout Select", kind: "case",    name: "جراب ضد الصدمات لـ Galaxy S25 Ultra", price: 550, old: 650, tag: "", stock: true, colors: [["Black","#2B2D31"],["Blue","#2F3D5C"]], fits: ["Galaxy S25 Ultra"] },
+    { id: "s5", sort: 18, cat: "protect", brand: "Hathout Select", kind: "glass",   name: "اسكرينة خصوصية لـ iPhone 17 Pro Max", price: 250, old: 0, tag: "", stock: true, color: "#5B6B86", fits: ["iPhone 17 Pro Max"] },
+    { id: "s6", sort: 19, cat: "protect", brand: "Hathout Select", kind: "case",    name: "جراب جلد لـ Redmi Note 14 Pro", price: 300, old: 0, tag: "", stock: true, colors: [["Brown","#7A4E32"],["Black","#232326"]], fits: ["Redmi Note 14 Pro"] },
+    { id: "s7", sort: 20, cat: "protect", brand: "Hathout Select", kind: "glass",   name: "اسكرينة 9H لـ Galaxy S25 Ultra", price: 200, old: 0, tag: "", stock: true, color: "#22E6FF", fits: ["Galaxy S25 Ultra"] },
     { id: "w1", sort: 15, cat: "watch",   brand: "Hathout Select", kind: "watch",   name: "ساعة ذكية بمكالمات بلوتوث", price: 2300, old: 2800, tag: "", stock: true, colors: [["Midnight","#2B2B30"],["Starlight","#E5DED2"],["Blue","#3B4F72"]] }
   ]
 };
